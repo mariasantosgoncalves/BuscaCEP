@@ -1,0 +1,19 @@
+#loadingOverlay {
+    /*as linha abixo garantem que o elemento ocupe 100% do espaço da tela */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /*fundo branco semi-transparente*/
+    background-color: rgba(137, 178, 255, 0.8); 
+    /*posicione o spinneer acima de todos os outros elementos HTML */
+    z-index: 9999;
+    
+}
+
+.spinner-border {
+    /*aumenta o tamamho do spinner */
+    width: 100px;
+    height: 100px;
+}
