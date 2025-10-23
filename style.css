@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Creepster&family=Mr+Dafoe&display=swap');
+
 #loadingOverlay {
     /*as linha abixo garantem que o elemento ocupe 100% do espaço da tela */
     position: fixed;
@@ -16,4 +18,33 @@
     /*aumenta o tamamho do spinner */
     width: 100px;
     height: 100px;
+}
+
+body {
+    /*altera a cor do fundo da pagina */
+    background-color: rgb(163, 150, 235);
+}
+
+h1 {
+    font-family: "Mr Dafoe"
+    
+}
+
+input[type="text"],select{
+    /*altera  acor de fundo dos campos do textos (input)
+    e seletor de 'estados' (selct) */
+    /* 'importante' e necesario para forcar a substituiçao 
+    das cores do selctor de 'estado' (selector) */
+    background-color: #986cc2(129,163,255);
+    border: #986cc2(45,56,153);
+}
+
+input[type = "text"]::placeholder {
+    /*altera a cor do texto de campos que nao possuem informaçoes prenchidas. */
+    color: rgb(113, 144, 201);
+}
+
+label {
+    /*altera a cor do rotulo dos campos */
+    color: black;
 }

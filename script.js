@@ -9,8 +9,13 @@ const txt_rua = document.querySelector("#rua");
 const txt_num = document.querySelector("#numero")
 const txt_cidade = document.querySelector("#cidade");
 const txt_bairro= document.querySelector("#bairro");
+const txt_complemento = document.querySelector("#complemento");
+const txt_estado = document.querySelector("#estado");
 
-//procura pelo campo de "CEP" no documento HTML 
+//procura pelo elemento que contem a mensagem de erro de validaçao do CEP.
+const err_cep = document.querySelector("#cep-erro");
+
+//procura pelo elemento de spinner no documento HTML
 const loadingOverlay = document.querySelector("#loadingOverlay");
 
 //-------------------------------------------------------
@@ -18,6 +23,8 @@ const loadingOverlay = document.querySelector("#loadingOverlay");
 //-------------------------------------------------------
 
 function consultaCEP(){
+    limpaCampos();
+    
     // le o CEP digitado no campo campo "CEP" da pagina 
     //pra a variavel 'cep'
     let cep = txt_cep.value;
@@ -40,14 +47,18 @@ function consultaCEP(){
         loadingOverlay.classList.add('d-flex');
         loadingOverlay.classList.remove('d-none');
         
-        fetch('https://viacep.com.br/ws'+cep+'/joson/')
-        .then(function(jsonResponse) {
-            //exibe a resposta da API na console do navegador web.
-            console.log(jsonResponse);
+        fetch('https://viacep.com.br/ws/'+cep+'/json/')
+        .then(function(response) {
+            // oculta o spinner
+            loadingOverlay.classList.add('d-none');
+            loadingOverlay.classList.remove('d-flex');
             
             return response.json(); 
         })
         .then(function(jsonResponse) {
+            //exibe a resposta da API na console do navegador web.
+            console.log(jsonResponse);
+            
             // a API  da viaCEP retorna a chave 'erro' quando o CEP
             //digitado e valido.
             if (jsonResponse.erro) {
@@ -58,13 +69,55 @@ function consultaCEP(){
                 //remove a mensagem  de "CEP invalido!" abaixo do campo de CEP (se existir)
                 txt_cep.classList.remove("is-invalid");
                 //prenche os campos de textos com as informaçoes retornadas pela API.
-                txt_rua.value = jsonResponse.logradouro;
-                txt_rua.value = jsonResponse.localidade;
-                txt_rua.value = jsonResponse.bairro;
+                if(jsonResponse.logradouro !==""){
+                    txt_rua.value= jsonResponse.logradouro;
+                    txt_rua.disabled = true;
+                }
+                if(jsonResponse.logradouro !==""){
+                    txt_cidade.value = jsonResponse.localidade;
+                    txt_cidade.disabled = true;
+                }
+                if(jsonResponse.bairro !==""){
+                    txt_bairro.value = jsonResponse.bairro;
+                    txt_bairro.disabled = true;
+                }
+                if(jsonResponse.uf !==""){
+                    txt_estado.value = jsonResponse.uf;
+                    txt_estado.disabled = true;
+                }
+                
+                
             }
+        })
+        .catch(error =>  {
+            //aculta o spinner de 'carregando' ao receber a resposta  da API.
+            loadingOverlay.classList.add('d-none');
+            loadingOverlay.classList.add('d-flex');
+            
+            //exibe a mensagem de erro abaixo do campo do CEP.
+            err_cep.innerHTML = "falha na consulta ao CEP.\
+            <a href='#' onclick='consultaCEP()'> tentar novamente?</a>";
+            txt_cep.classList.add("is-invalid");
+            
         });
-        
     }
+}
+
+function limpaCampos() {
+    /* */
+    /*limpa os valores atuais dos campos */
+    txt_rua.value = "";
+    txt_num.value = "";
+    txt_cidade.value = "";
+    txt_bairro.value = "";
+    txt_complemento.value = "";
+    txt_estado.value = "";
+    
+    /*reabilita os campos que por ventura possam ter sido desabilitado */
+    txt_rua.disabled = false;
+    txt_cidade.disabled = false;
+    txt_bairro.disabled = false;
+    txt_estado.disabled = false;
 }
 
 //-------------------------------------------------------
@@ -77,4 +130,10 @@ txt_cep.addEventListener("keyup", consultaCEP);
 //adiciona mascara ao campo "CEP"
 jQuery(function($){
     $("#cep").mask("99999-999");
+    //formata o campo de "numero" para aceitar somente numeros.
+    $('#numero').mask('0#', {
+        translation: {
+            '0': {pattern: /[0-9]/, recursive: true}
+        }
+    });
 });
